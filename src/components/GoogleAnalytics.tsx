@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
-import { trackPageView, trackSampleReportClick } from '@/lib/analytics'
+import { trackPageView, trackProfileOrderClick, trackSampleReportClick } from '@/lib/analytics'
 
 export function GoogleAnalytics() {
   const pathname = usePathname()
@@ -11,18 +11,21 @@ export function GoogleAnalytics() {
   }, [pathname])
 
   useEffect(() => {
-    const trackSampleLink = (event: MouseEvent) => {
+    const trackLink = (event: MouseEvent) => {
       if (event.button > 0 && !(event.type === 'auxclick' && event.button === 1)) return
       if (!(event.target instanceof Element)) return
       const link = event.target.closest('a[href]')
       if (!link) return
-      try { trackSampleReportClick(link.getAttribute('href') ?? '') } catch {}
+      try {
+        if (link.hasAttribute('data-profile-order')) trackProfileOrderClick()
+        else trackSampleReportClick(link.getAttribute('href') ?? '')
+      } catch {}
     }
-    document.addEventListener('click', trackSampleLink, true)
-    document.addEventListener('auxclick', trackSampleLink, true)
+    document.addEventListener('click', trackLink, true)
+    document.addEventListener('auxclick', trackLink, true)
     return () => {
-      document.removeEventListener('click', trackSampleLink, true)
-      document.removeEventListener('auxclick', trackSampleLink, true)
+      document.removeEventListener('click', trackLink, true)
+      document.removeEventListener('auxclick', trackLink, true)
     }
   }, [])
 

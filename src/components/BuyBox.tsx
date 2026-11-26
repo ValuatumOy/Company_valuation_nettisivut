@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { eur, quote } from '@/lib/pricing'
 import { companyDisplayName } from '@/lib/companies'
@@ -135,10 +136,28 @@ export function BuyBox({
       </div>
 
       <form onSubmit={checkout} className="p-6">
-        <p className="text-sm font-light leading-relaxed text-charcoal-mid">
-          Tilinpäätöstiedot yritykselle {companyName} ovat jo hallussamme. Raportin
-          laadinta alkaa maksun jälkeen tai valintasi mukaan ennusteiden tarkistuksen
-          jälkeen. Raportti valmistuu tyypillisesti 10–20 minuutissa aloituksesta.
+        <p className="text-sm leading-relaxed text-charcoal">
+          Saat arvion yrityksen arvosta, vaihtoehtoiset skenaariot ja perustelut sille, mikä arvoon vaikuttaa.
+        </p>
+        <a
+          href="/samples/harvia-oyj.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 grid grid-cols-[minmax(0,1fr)_minmax(0,8rem)] items-center gap-3 rounded-xl border border-mist bg-off-white p-3 text-sm font-medium text-green-deep underline underline-offset-2 transition-colors hover:border-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green"
+        >
+          <span>Harvian esimerkkiraportti (PDF)</span>
+          <Image
+            src="/samples/harvia-skenaariot.webp"
+            width={250}
+            height={112}
+            unoptimized
+            alt="Harvian esimerkkiraportin skenaariohaarukka 59,9–406,6 miljoonaa euroa"
+            className="h-auto w-full rounded-sm"
+          />
+        </a>
+        <p className="mt-4 text-sm font-light leading-relaxed text-charcoal-mid">
+          Yrityksen tilinpäätöstiedot ovat jo hallussamme. Raportin laadinta kestää tyypillisesti 10–20 minuuttia.
+          Se alkaa maksun jälkeen tai, jos haluat tarkistaa ennusteet, niiden vahvistamisen jälkeen.
         </p>
 
         <label className="mt-5 block">

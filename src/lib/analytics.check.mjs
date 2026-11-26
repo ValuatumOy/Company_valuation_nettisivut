@@ -43,6 +43,14 @@ const analytics = load('lib/analytics.ts', { window: browser, document })
 analytics.trackPageView()
 assert.equal(scripts.length, 0, 'private initial page must not load gtag')
 
+const previewBrowser = { location: new URL('https://example.vercel.app/yritykset/profile') }
+const previewAnalytics = load('lib/analytics.ts', {
+  window: previewBrowser, document, process: { env: { NEXT_PUBLIC_VERCEL_ENV: 'preview' } },
+})
+previewAnalytics.trackPageView()
+previewAnalytics.trackProfileOrderClick()
+assert.equal(previewBrowser.dataLayer, undefined, 'preview must not send events to production GA4')
+
 for (const url of ['/raportti', '/raportti/sub', '/testi?key=x', '/kassa/valmis?session_id=x', '/raportti?utm_source=luottoriskit.fi&utm_medium=referral&utm_campaign=arvonmaaritys', '/api/search?q=secret', '/?KEY=secret', '/?customerEmail=user@example.com', '/unknown/secret']) {
   assert.equal(analytics.publicAnalyticsPath(new URL(url, 'https://www.arvonmaaritys.fi')), null, url)
 }
@@ -166,10 +174,16 @@ const sampleDocument = {
   dispatch(type, event) { for (const listener of sampleListeners.get(type) || []) listener({ type, ...event }) },
 }
 class SampleLinkTarget {
-  constructor(href) { this.href = href }
+  constructor(href, profileOrder) {
+    this.href = href
+    this.profileOrder = profileOrder
+  }
   closest(selector) {
     assert.equal(selector, 'a[href]')
-    return this.href == null ? null : { getAttribute: () => this.href }
+    return this.href == null ? null : {
+      getAttribute: () => this.href,
+      hasAttribute: name => name === 'data-profile-order' && this.profileOrder,
+    }
   }
 }
 const sampleAnalytics = load('lib/analytics.ts', { window: sampleWindow, document: sampleDocument })
@@ -185,8 +199,8 @@ sampleEffects[1]()() // React StrictMode setup and cleanup
 const stopSampleTracking = sampleEffects[1]()
 const sampleEvents = () => (sampleWindow.dataLayer || []).map(entry => Array.from(entry)).filter(entry => entry[0] === 'event' && entry[1] === 'sample_report_click')
 let navigationPrevented = false
-const activate = (type, href, button = 0) => sampleDocument.dispatch(type, {
-  button, target: new SampleLinkTarget(href), preventDefault() { navigationPrevented = true },
+const activate = (type, href, button = 0, profileOrder = false) => sampleDocument.dispatch(type, {
+  button, target: new SampleLinkTarget(href, profileOrder), preventDefault() { navigationPrevented = true },
 })
 activate('click', '/samples/harvia-oyj.pdf?token=DESTSECRET')
 activate('auxclick', 'https://www.arvonmaaritys.fi/samples/gofore-oyj.pdf#SECRET', 1)
@@ -204,6 +218,25 @@ for (const entry of sampleEvents()) {
   assert.deepEqual(Object.keys(entry[2]).sort(), ['page_location', 'page_referrer', 'page_title', 'sample_report', 'send_to'])
 }
 assert.ok(!/private-company|1234567-8|buyer@example|DESTSECRET|SECRET|\?/.test(JSON.stringify(sampleWindow.dataLayer)), 'sample events cannot contain URLs, identifiers or query values')
+
+const profileOrderHref = '/yritys/private-company?fid=1234567-8'
+const profileOrderEvents = () => sampleWindow.dataLayer.map(entry => Array.from(entry)).filter(entry => entry[1] === 'profile_order_click')
+activate('click', profileOrderHref, 0, true)
+assert.equal(profileOrderEvents().length, 0, 'the marked link only counts on a public profile')
+sampleWindow.location = new URL('https://www.arvonmaaritys.fi/yritykset/private-profile?q=buyer@example.com')
+activate('click', profileOrderHref)
+activate('auxclick', profileOrderHref, 2, true)
+activate('click', profileOrderHref, 0, true)
+activate('auxclick', profileOrderHref, 1, true)
+assert.equal(profileOrderEvents().length, 2, 'only marked links count, including middle clicks')
+for (const entry of profileOrderEvents()) {
+  assert.equal(entry[2].page_location, 'https://www.arvonmaaritys.fi/yritykset/profile')
+  assert.equal(entry[2].page_referrer, '')
+  assert.deepEqual(Object.keys(entry[2]).sort(), ['page_location', 'page_referrer', 'page_title', 'send_to'])
+}
+assert.ok(!/private-profile|private-company|1234567-8|buyer@example|SECRET|\?/.test(JSON.stringify(profileOrderEvents())))
+assert.equal(navigationPrevented, false, 'measurement preserves order link navigation')
+
 sampleWindow.location = new URL('https://www.arvonmaaritys.fi/raportti?key=SECRET')
 activate('click', '/samples/harvia-oyj.pdf')
 assert.equal(sampleEvents().length, 4, 'private report pages emit no sample events')
@@ -211,6 +244,9 @@ sampleWindow.location = new URL('https://www.arvonmaaritys.fi/blogi/miten-yrityk
 stopSampleTracking()
 activate('click', '/samples/harvia-oyj.pdf')
 assert.equal(sampleEvents().length, 4, 'listeners are removed on cleanup')
+sampleWindow.location = new URL('https://www.arvonmaaritys.fi/yritykset/private-profile')
+activate('click', profileOrderHref, 0, true)
+assert.equal(profileOrderEvents().length, 2, 'the profile listener is also removed')
 
 browser.location = new URL('https://www.arvonmaaritys.fi/yritys/private-company?fid=1234567-8')
 analytics.trackPageView()

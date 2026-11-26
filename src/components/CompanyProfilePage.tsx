@@ -108,7 +108,7 @@ export function CompanyProfilePage({ profile }: { profile: CompanyProfile }) {
         </div>
       </section>
 
-      <div className="bg-off-white pb-24 pt-8 md:pb-16 md:pt-10">
+      <div className="bg-off-white pb-24 pt-8 md:pt-10 lg:pb-16">
         <div className="mx-auto grid max-w-7xl items-start gap-8 px-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-10 lg:px-10">
           <div className="min-w-0 space-y-8">
             {metrics.length > 0 && (
@@ -386,6 +386,7 @@ export function CompanyProfilePage({ profile }: { profile: CompanyProfile }) {
                 </p>
                 <a
                   href={purchaseHref}
+                  data-profile-order
                   className="mt-5 flex min-h-12 items-center justify-center rounded-full bg-green-deep px-5 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 >
                   Jatka tilaamaan — {reportPrice}
@@ -410,13 +411,13 @@ export function CompanyProfilePage({ profile }: { profile: CompanyProfile }) {
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-mist bg-white/95 px-4 py-3 shadow-[0_-8px_30px_rgba(18,35,27,0.12)] backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-mist bg-white/95 px-4 py-3 shadow-[0_-8px_30px_rgba(18,35,27,0.12)] backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-7xl items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium text-charcoal">{reportPrice} <span className="text-xs font-normal text-steel">sis. alv</span></p>
             <p className="truncate text-[11px] text-steel">Raportti laaditaan tilauksesta</p>
           </div>
-          <a href={purchaseHref} className="flex min-h-11 shrink-0 items-center rounded-full bg-green-deep px-4 py-2.5 text-sm font-medium text-white hover:bg-forest">
+          <a href={purchaseHref} data-profile-order className="flex min-h-11 shrink-0 items-center rounded-full bg-green-deep px-4 py-2.5 text-sm font-medium text-white hover:bg-forest">
             Jatka tilaamaan
           </a>
         </div>

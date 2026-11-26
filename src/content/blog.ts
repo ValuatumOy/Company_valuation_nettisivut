@@ -75,7 +75,8 @@ const data = {
             "Yrityksen oman pääoman arvo ei ole sama kuin taseen oma pääoma: tase-erä on kirjanpidollinen varojen ja velkojen erotus, kun taas arvonmäärityksessä arvioidaan osakekannan arvoa valittujen menetelmien ja oletusten perusteella.",
             "Kuvitteellisessa esimerkissä 6 M€:n yritysarvoon liittyy 1,5 M€ korollista velkaa ja 0,5 M€ käytettävissä olevaa kassaa. Nettovelkaa on siten 1 M€ ja oman pääoman arvo on 5 M€ ennen muita kauppakohtaisia oikaisuja; laskelma olettaa, ettei muita velanluonteisia eriä tai käyttöpääomaoikaisua ole.",
             "EV/EBITDA-kerrointa käytetään yritysarvon arviointiin, joten sitä ei pidä verrata sellaisenaan osakkeista maksettavaan hintaan. [Yrityskaupan opas](/yrityskauppa) ja [arvonmäärityslaskuri](/laskuri) havainnollistavat eroa.",
-            "Katso [Harvian esimerkkiraportista (PDF)](/samples/harvia-oyj.pdf), miten arvonmäärityksen oletukset ja tulokset esitetään käytännössä."
+            "Katso [Harvian esimerkkiraportista (PDF)](/samples/harvia-oyj.pdf), miten arvonmäärityksen oletukset ja tulokset esitetään käytännössä.",
+            "Jos olet saanut tarjouksen yrityksestäsi, käy läpi [ostotarjouksen tarkistuslista](/blogi/sain-ostotarjouksen-yrityksesta). Jos tarvitset arvion omasta yrityksestäsi, katso [mitä 79 €:n raportti sisältää](/blogi/yrityksen-arvonmaarityksen-hinta)."
           ],
           "listItems": []
         },
@@ -126,7 +127,7 @@ const data = {
         {
           "heading": "Missä näitä menetelmiä voi nähdä käytännössä?",
           "paragraphs": [
-            "Valuatumin raportti näyttää yhtiökohtaisen arvion, skenaariot, käytetyt ja hylätyt menetelmät sekä datan rajoitteet. Katso [Harvian esimerkkiraportti (PDF)](/samples/harvia-oyj.pdf) tai vertaa sitä [Goforen raporttiin (PDF)](/samples/gofore-oyj.pdf). Lue [mitä 79 € sisältää](/blogi/yrityksen-arvonmaarityksen-hinta) tai [hae yritys](/yritys). Tekoälyn rajat käsittelemme kirjoituksessa [Tekoäly yrityksen arvonmäärityksessä](/blogi/tekoaly-yrityksen-arvonmaarityksessa)."
+            "Valuatumin raportti näyttää yhtiökohtaisen arvion, skenaariot, käytetyt ja hylätyt menetelmät sekä datan rajoitteet. Katso [Harvian esimerkkiraportti (PDF)](/samples/harvia-oyj.pdf) tai vertaa sitä [Goforen raporttiin (PDF)](/samples/gofore-oyj.pdf). [Hae yritys](/yritys), jos haluat tilata raportin. Tekoälyn rajat käsittelemme kirjoituksessa [Tekoäly yrityksen arvonmäärityksessä](/blogi/tekoaly-yrityksen-arvonmaarityksessa)."
           ],
           "listItems": []
         },

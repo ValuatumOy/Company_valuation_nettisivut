@@ -126,7 +126,7 @@ function initialize(context: NonNullable<ReturnType<typeof analyticsContext>>) {
 }
 
 function currentContext() {
-  if (typeof window === 'undefined') return null
+  if (typeof window === 'undefined' || process.env.NEXT_PUBLIC_VERCEL_ENV === 'preview') return null
   const context = analyticsContext(new URL(window.location.href), document.referrer)
   window['ga-disable-G-K7HYM7Q10C'] = !context
   return context
@@ -165,6 +165,11 @@ export function trackCompanySearch(resultCount: number) {
 
 export function trackCompanySelection() {
   trackEvent('select_company', { item_list_id: 'company_search' })
+}
+
+export function trackProfileOrderClick() {
+  if (typeof window === 'undefined' || publicAnalyticsPath(new URL(window.location.href)) !== '/yritykset/profile') return
+  trackEvent('profile_order_click', {})
 }
 
 export function trackSampleReportClick(href: string) {
