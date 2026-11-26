@@ -149,7 +149,7 @@ export function CompanyDetail() {
       </section>
 
       <section className="bg-off-white py-16 lg:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1fr_400px] lg:px-10">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:px-10">
           <div>
             <Reveal>
               <dl className="grid gap-px overflow-hidden rounded-3xl border border-mist bg-mist sm:grid-cols-3">

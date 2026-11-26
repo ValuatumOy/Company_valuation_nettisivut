@@ -143,9 +143,9 @@ export function BuyBox({
           href="/samples/harvia-oyj.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 grid grid-cols-[minmax(0,1fr)_minmax(0,8rem)] items-center gap-3 rounded-xl border border-mist bg-off-white p-3 text-sm font-medium text-green-deep underline underline-offset-2 transition-colors hover:border-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green"
+          className="mt-3 grid grid-cols-[minmax(0,1fr)_minmax(0,6rem)] items-center gap-3 rounded-xl border border-mist bg-off-white p-3 text-sm font-medium text-green-deep underline underline-offset-2 transition-colors hover:border-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green sm:grid-cols-[minmax(0,1fr)_8rem]"
         >
-          <span>Harvian esimerkkiraportti (PDF)</span>
+          <span>Harvian esimerkki&shy;raportti (PDF)</span>
           <Image
             src="/samples/harvia-skenaariot.webp"
             width={250}
