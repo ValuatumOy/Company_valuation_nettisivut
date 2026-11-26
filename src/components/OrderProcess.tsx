@@ -42,8 +42,9 @@ const PRIMARY_STEPS = [
 export function OrderProcess() {
   return (
     <section
+      id="order-process"
       aria-labelledby="order-process-title"
-      className="relative mt-8 overflow-hidden rounded-3xl border border-mist bg-white"
+      className="relative mt-8 scroll-mt-24 overflow-hidden rounded-3xl border border-mist bg-white lg:scroll-mt-28"
     >
       <Image
         // WebP, not the 1.5 MB PNG this started as. next/image already shielded

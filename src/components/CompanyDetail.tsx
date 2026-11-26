@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { companyDisplayName, matchCompany, type Company } from '@/lib/companies'
-import { eur, quote } from '@/lib/pricing'
 import { BuyBox } from '@/components/BuyBox'
 import { OrderProcess } from '@/components/OrderProcess'
 import { Reveal } from '@/components/Reveal'
@@ -105,13 +104,12 @@ export function CompanyDetail() {
   if (state.status !== 'found') return <NotFound reason={state.status} />
 
   const company = state.company
-  const reportPrice = eur(quote('existing', false).total)
 
   return (
     <>
       <section className="relative overflow-hidden bg-forest text-white">
         <div className="hero-pattern absolute inset-0" />
-        <div className="relative mx-auto max-w-7xl px-6 pb-14 pt-32 lg:px-10 lg:pb-16 lg:pt-40">
+        <div className="relative mx-auto max-w-7xl px-6 pb-6 pt-28 lg:px-10 lg:pb-16 lg:pt-40">
           <Link
             href="/yritys"
             className="text-sm text-white/50 transition-colors hover:text-white"
@@ -119,7 +117,7 @@ export function CompanyDetail() {
             ← Takaisin hakuun
           </Link>
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <h1 className="text-balance text-4xl font-light leading-[1.1] tracking-[-0.02em] lg:text-5xl">
+            <h1 className="text-balance text-4xl font-light leading-[1.1] tracking-[-0.02em] [overflow-wrap:anywhere] lg:text-5xl">
               {companyDisplayName(company)}
             </h1>
             {company.hasFinancials && (
@@ -133,24 +131,27 @@ export function CompanyDetail() {
               .filter(Boolean)
               .join(' · ')}
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 lg:hidden">
-            <div>
-              <p className="text-3xl font-light leading-none tracking-tight">{reportPrice}</p>
-              <p className="mt-1.5 text-xs text-white/60">Kertamaksu, sis. alv:n</p>
-            </div>
-            <a
-              href="#company-purchase"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-green px-6 text-sm font-medium text-white transition-colors hover:bg-green-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-light"
-            >
-              Tilaa raportti
-            </a>
-          </div>
         </div>
       </section>
 
-      <section className="bg-off-white py-16 lg:py-24">
+      <section className="bg-off-white pb-16 pt-6 lg:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:px-10">
-          <div>
+          <div
+            id="company-purchase"
+            tabIndex={-1}
+            className="scroll-mt-24 lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1 lg:self-start lg:scroll-mt-28"
+          >
+            <BuyBox
+              companyId={company.id}
+              // Preserve the raw company identity and selected model for checkout.
+              companyName={company.name}
+              businessId={company.businessId}
+              fid={company.fid}
+              isGroup={company.isGroup}
+            />
+          </div>
+
+          <div className="lg:col-start-1 lg:row-start-1">
             <Reveal>
               <dl className="grid gap-px overflow-hidden rounded-3xl border border-mist bg-mist sm:grid-cols-3">
                 <Fact label="Y-tunnus" value={company.businessIdFormatted} />
@@ -201,22 +202,6 @@ export function CompanyDetail() {
               </div>
             </Reveal>
           </div>
-
-          <Reveal delay={200} className="lg:sticky lg:top-28 lg:self-start">
-            <div id="company-purchase" tabIndex={-1} className="scroll-mt-24 lg:scroll-mt-28">
-              <BuyBox
-                companyId={company.id}
-                // Name and businessId stay raw here — they are forwarded to
-                // checkout and on to the backend. fid rides along and is what
-                // actually decides konserni vs emo there (the backend's own
-                // lookup drops the K suffix). isGroup only drives the label.
-                companyName={company.name}
-                businessId={company.businessId}
-                fid={company.fid}
-                isGroup={company.isGroup}
-              />
-            </div>
-          </Reveal>
         </div>
       </section>
     </>

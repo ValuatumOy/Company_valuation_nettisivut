@@ -124,21 +124,38 @@ export function BuyBox({
 
   return (
     <aside ref={cardRef} className="overflow-hidden rounded-3xl border border-mist bg-white shadow-[0_20px_60px_rgba(26,36,32,0.1)]">
-      <div className="bg-forest p-6 text-white">
-        <p className="text-[12.5px] font-medium text-green-light">AI-arvonmääritysraportti</p>
-        <h2 className="mt-1 text-2xl font-light tracking-tight">
-          {companyDisplayName({ name: companyName, isGroup })}
+      <div className="bg-forest px-6 py-4 text-white lg:p-6">
+        <p className="hidden text-[12.5px] font-medium text-green-light lg:block">AI-arvonmääritysraportti</p>
+        <h2 className="text-lg font-light tracking-tight [overflow-wrap:anywhere] lg:mt-1 lg:text-2xl">
+          <span className="lg:hidden">Arvonmääritysraportti</span>
+          <span className="hidden lg:inline">{companyDisplayName({ name: companyName, isGroup })}</span>
         </h2>
-        <div className="mt-4 flex items-end gap-2">
-          <span className="text-[2.6rem] font-light leading-none tracking-tight">{eur(total)}</span>
+        <div className="mt-2 flex items-end gap-2 lg:mt-4">
+          <span className="text-3xl font-light leading-none tracking-tight lg:text-[2.6rem]">{eur(total)}</span>
         </div>
-        <p className="mt-2 text-xs text-white/50">Kertamaksu per raportti, ei tilausta. Hinta sisältää alv:n 25,5 %.</p>
+        <p className="mt-2 text-xs text-white/65">Kertamaksu yhdestä raportista. Hinta sisältää alv:n 25,5 %.</p>
       </div>
 
       <form onSubmit={checkout} className="p-6">
-        <p className="text-sm leading-relaxed text-charcoal">
-          Saat arvion yrityksen arvosta, vaihtoehtoiset skenaariot ja perustelut sille, mikä arvoon vaikuttaa.
+        <p className="text-sm leading-relaxed text-charcoal-mid">
+          Anna sähköpostiosoite ja maksa Stripessä. Saat valmiin raportin PDF:nä sähköpostiisi.
         </p>
+
+        <label className="mt-4 block">
+          <span className="text-[13px] font-medium text-charcoal">
+            Sähköposti raportin toimitusta varten
+          </span>
+          <input
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="nimi@yritys.fi"
+            autoComplete="email"
+            className="mt-1.5 w-full rounded-xl border border-mist bg-white px-4 py-3 text-sm text-charcoal outline-none transition-colors placeholder:text-steel focus:border-green"
+          />
+        </label>
+
         <a
           href="/samples/harvia-oyj.pdf"
           target="_blank"
@@ -155,26 +172,14 @@ export function BuyBox({
             className="h-auto w-full rounded-sm"
           />
         </a>
-        <p className="mt-4 text-sm font-light leading-relaxed text-charcoal-mid">
-          Yrityksen tilinpäätöstiedot ovat jo hallussamme. Raportin laadinta kestää tyypillisesti 10–20 minuuttia.
-          Se alkaa maksun jälkeen tai, jos haluat tarkistaa ennusteet, niiden vahvistamisen jälkeen.
+
+        <p className="mt-4 text-sm leading-relaxed text-charcoal-mid">
+          Saat arvion yrityksen arvosta, vaihtoehtoiset skenaariot ja perustelut sille, mikä arvoon vaikuttaa.
+          Laadinta kestää tyypillisesti 10–20 minuuttia maksusta tai ennusteiden vahvistamisesta.
         </p>
-
-        <label className="mt-5 block">
-          <span className="text-[13px] font-medium text-charcoal">
-            Sähköposti raportin toimitusta varten
-          </span>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="nimi@yritys.fi"
-            autoComplete="email"
-            className="mt-1.5 w-full rounded-xl border border-mist bg-white px-4 py-3 text-sm text-charcoal outline-none transition-colors placeholder:text-steel focus:border-green"
-          />
-        </label>
-
+        <a href="#order-process" className="inline-flex min-h-11 items-center text-sm font-medium text-green-deep underline underline-offset-2 hover:text-green">
+          Näin tilaus etenee
+        </a>
         <label className="mt-4 block">
           <span className="text-[13px] font-medium text-charcoal">
             Lisätiedot tekoälylle (valinnainen)
