@@ -89,7 +89,7 @@ export default async function BlogPostPage({ params }: Params) {
         <span>Valuatum Oy</span>
       </div>
 
-      {post.sections.map((s) => (
+      {post.sections.map((s, sectionIndex) => (
         <section key={s.heading} className="mt-10">
           <h2 className="text-2xl font-medium tracking-tight text-forest">{s.heading}</h2>
           {s.paragraphs.map((p, i) => (
@@ -106,6 +106,28 @@ export default async function BlogPostPage({ params }: Params) {
                 </li>
               ))}
             </ul>
+          )}
+          {sectionIndex === 0 && post.reportPrompt && (
+            <aside className="mt-6 rounded-2xl border border-mist bg-off-white p-5 sm:p-6">
+              <p className="text-sm leading-relaxed text-charcoal">{post.reportPrompt}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <Link
+                  href="/yritys"
+                  data-buyer-guide-order
+                  className="inline-flex min-h-11 items-center rounded-full bg-green-deep px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green"
+                >
+                  Hae yritys
+                </Link>
+                <a
+                  href="/samples/harvia-oyj.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-medium text-green-deep underline underline-offset-2 hover:text-green"
+                >
+                  Harvian esimerkkiraportti (PDF)
+                </a>
+              </div>
+            </aside>
           )}
         </section>
       ))}

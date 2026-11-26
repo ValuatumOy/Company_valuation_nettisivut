@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
-import { trackPageView, trackProfileOrderClick, trackSampleReportClick } from '@/lib/analytics'
+import { trackBuyerGuideOrderClick, trackPageView, trackProfileOrderClick, trackSampleReportClick } from '@/lib/analytics'
 
 export function GoogleAnalytics() {
   const pathname = usePathname()
@@ -18,6 +18,7 @@ export function GoogleAnalytics() {
       if (!link) return
       try {
         if (link.hasAttribute('data-profile-order')) trackProfileOrderClick()
+        else if (link.hasAttribute('data-buyer-guide-order')) trackBuyerGuideOrderClick()
         else trackSampleReportClick(link.getAttribute('href') ?? '')
       } catch {}
     }

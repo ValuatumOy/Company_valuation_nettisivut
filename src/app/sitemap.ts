@@ -6,7 +6,7 @@ import { listCompanyProfiles } from '@/lib/companyProfiles'
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_URL}/`, lastModified: new Date('2026-10-21'), changeFrequency: 'weekly', priority: 1 },
-    { url: `${SITE_URL}/yrityskauppa`, lastModified: new Date('2026-10-28'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE_URL}/yrityskauppa`, lastModified: new Date('2026-11-26'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/sukupolvenvaihdos`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/yritys`, lastModified: new Date('2026-10-28'), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITE_URL}/yritykset`, lastModified: new Date('2026-11-06'), changeFrequency: 'weekly', priority: 0.8 },

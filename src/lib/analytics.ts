@@ -25,6 +25,10 @@ const SAMPLE_REPORTS = new Map([
   ['/samples/fiskars-oyj-abp.pdf', 'fiskars'],
   ['/samples/heeros-oyj.pdf', 'heeros'],
 ])
+const BUYER_GUIDE_ORDER_EVENTS = new Map([
+  ['/blogi/yrityksen-arvonmaarityksen-hinta', 'price_guide_order_click'],
+  ['/blogi/sain-ostotarjouksen-yrityksesta', 'offer_guide_order_click'],
+])
 
 export type CheckoutFailureType =
   | 'http_rejection'
@@ -170,6 +174,12 @@ export function trackCompanySelection() {
 export function trackProfileOrderClick() {
   if (typeof window === 'undefined' || publicAnalyticsPath(new URL(window.location.href)) !== '/yritykset/profile') return
   trackEvent('profile_order_click', {})
+}
+
+export function trackBuyerGuideOrderClick() {
+  if (typeof window === 'undefined') return
+  const event = BUYER_GUIDE_ORDER_EVENTS.get(window.location.pathname.replace(/\/$/, ''))
+  if (event) trackEvent(event, {})
 }
 
 export function trackSampleReportClick(href: string) {

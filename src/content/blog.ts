@@ -12,6 +12,7 @@ export type BlogPost = {
   date: string
   updatedDate?: string
   excerpt: string
+  reportPrompt?: string
   sections: BlogSection[]
 }
 
@@ -254,17 +255,18 @@ const data = {
     },
     {
       "slug": "sain-ostotarjouksen-yrityksesta",
-      "seoTitle": "Sain ostotarjouksen yrityksestä – mitä ostajan ja myyjän kannattaa tarkistaa?",
-      "metaDescription": "Tarkista yrityksen ostotarjouksesta kaupan kohde, nettovelka, normalisoitu tulos, kassavirta ja ehdollinen lisäkauppahinta ennen neuvottelua.",
+      "seoTitle": "Sain ostotarjouksen yrityksestä – tarkistuslista",
+      "metaDescription": "Tarkista yrityksen ostotarjouksesta kaupan kohde, nettovelka ja se, paljonko maksetaan heti tai myöhemmin. Katso laskuesimerkki ja tarkistuslista.",
       "h1": "Sain ostotarjouksen yrityksestä – mitä kannattaa tarkistaa?",
       "date": "2026-10-02",
-      "updatedDate": "2026-10-28",
+      "updatedDate": "2026-11-26",
       "excerpt": "Ostotarjouksen otsikkohinta ei kerro, kuinka paljon maksetaan kaupanteossa tai mitä ostaja saa. Tarkista kaupan kohde, nettovelka, tulos ja ehdot ennen vastaamista.",
+      "reportPrompt": "Tarvitsetko arvion ennen neuvottelua? Yrityskohtainen raportti näyttää, miten kassavirta, velka ja ennusteet vaikuttavat arvoon. Raportti maksaa 79 €.",
       "sections": [
         {
-          "heading": "Ostotarjouksen hinta ja yrityksen arvo ovat eri asioita",
+          "heading": "Mitä ostotarjouksesta kannattaa tarkistaa ensin?",
           "paragraphs": [
-            "Ostotarjous on ehdotus kaupasta. Siihen voi sisältyä käteishinta, velkoihin ja kassaan liittyviä oikaisuja, ehtoja ja myöhemmin maksettavaa lisäkauppahintaa. Siksi otsikossa näkyvä summa ei vielä kerro, paljonko myyjä saa kaupanteossa tai millä oletuksilla ostaja on hinnan muodostanut.",
+            "Tarkista, mitä ostaja haluaa ostaa, paljonko hän maksaa kaupanteossa ja millä ehdoilla saat mahdollisen lisäkauppahinnan. Pyydä erittelemään, miten velat, kassa ja käyttöpääoma vaikuttavat hintaan. Näin näet, paljonko tarjouksesta jäisi sinulle ja millä ehdoilla.",
             "Arvonmääritys puolestaan tuottaa arvion määritellyllä tarkoituksella, aineistolla ja oletuksilla. IVSC:n [sanastossa](https://ivsc.org/standards-glossary/) markkina-arvo kuvataan arvioksi, ei yksittäisen sopimuksen varmaksi hinnaksi. Ostajalle ja myyjälle hyödyllinen kysymys ei siis ole vain “onko hinta oikea?”, vaan “mitä tämän hinnan pitää olettaa toteutuvan?”"
           ]
         },
@@ -329,18 +331,19 @@ const data = {
     },
     {
       "slug": "yrityksen-arvonmaarityksen-hinta",
-      "seoTitle": "Yrityksen arvonmäärityksen hinta: mitä 79 € sisältää?",
-      "metaDescription": "Valuatumin yrityskohtainen AI-arvonmääritysraportti maksaa 79 € sisältäen 25,5 % ALV:n. Katso, mitä hinta sisältää ja milloin tarvitaan asiantuntijapalvelua.",
+      "seoTitle": "Yrityksen arvonmäärityksen hinta – raportti 79 €",
+      "metaDescription": "Yrityskohtainen arvonmääritysraportti maksaa 79 € (sis. alv). Katso esimerkki ja vertaa, milloin laskuri, raportti tai asiantuntija sopii tilanteeseesi.",
       "h1": "Yrityksen arvonmäärityksen hinta – mitä 79 € sisältää?",
       "date": "2026-10-02",
-      "updatedDate": "2026-10-28",
+      "updatedDate": "2026-11-26",
       "excerpt": "Valuatumin yrityskohtainen AI-arvonmääritysraportti maksaa 79 € (sis. 25,5 % ALV). Katso mitä hinta sisältää, kenelle raportti sopii ja milloin tarvitset erillistä asiantuntijatyötä.",
+      "reportPrompt": "Tarkista raportin saatavuus yrityksen nimellä tai Y-tunnuksella.",
       "sections": [
         {
           "heading": "Mitä yrityksen arvonmääritys maksaa Valuatumilla?",
           "paragraphs": [
-            "Valuatumin yrityskohtainen AI-arvonmääritysraportti maksaa 79 €. Hinta sisältää Suomen yleisen 25,5 %:n arvonlisäveron: veroton osuus on 62,95 € ja ALV 16,05 €. Verohallinnon [arvonlisäveroprosenttien sivulla](https://vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/arvonlisaveroprosentit/) yleiseksi verokannaksi ilmoitetaan 25,5 %.",
-            "Kyseessä on kertamaksu yhdestä raportista, ei kuukausimaksua tai jatkuvaa tilausta. Voit ensin katsoa raportin rakennetta maksuttomasta [Harvian esimerkkiraportista (PDF)](/samples/harvia-oyj.pdf) ja päättää sen jälkeen, haluatko tilata raportin omasta yrityksestä tai tarkasteltavasta yhtiöstä."
+            "Valuatumin yrityskohtainen arvonmääritysraportti maksaa 79 € kertamaksuna. Hinta sisältää Suomen 25,5 %:n arvonlisäveron. Veroton hinta on 62,95 € ja alv:n osuus 16,05 €. [Verohallinnon arvonlisäveroprosentit](https://vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/arvonlisaveroprosentit/)",
+            "Saat sähköpostiisi PDF:n, joka sisältää arvion yrityksen arvosta, eri skenaariot ja tärkeimmät arvioon vaikuttavat oletukset."
           ]
         },
         {
@@ -358,10 +361,10 @@ const data = {
           ]
         },
         {
-          "heading": "Milloin edullinen raportti voi olla sopiva lähtökohta?",
+          "heading": "Milloin valita laskuri, raportti tai asiantuntija?",
           "paragraphs": [
-            "Raportti voi sopia ostajalle, joka haluaa ennen neuvottelua yrityskohtaisen lähtöarvion sekä näkyviin keskeiset oletukset, riskit ja aineiston rajat. Se voi myös auttaa omistajaa valmistautumaan myyntiin. Käytä sitä alustavana analyysina ja kysymysten pohjana: se ei tarkasta kohdeyrityksen taloustietoja tai kaupan ehtoja.",
-            "Jos haluat kokeilla omia oletuksia, aloita [maksuttomasta arvonmäärityslaskurista](/laskuri). [Yrityskertoimien opas](/kertoimet) selittää kertoimien tulkintaa, ja [yrityskaupan opas](/yrityskauppa) kokoaa ostajan ja myyjän valmistelukysymyksiä. Jos tarvitset tarjoukseen, verotukseen tai due diligenceen asiantuntijan arvion, pyydä siitä erillinen tarjous."
+            "Käytä [maksutonta arvonmäärityslaskuria](/laskuri), kun haluat hahmottaa arvon kokoluokkaa omilla luvuillasi. Tilaa yrityskohtainen raportti, kun haluat tilinpäätöstietoihin ja ennusteisiin perustuvan arvion esimerkiksi ostotarjouksen arviointiin tai oman hintapyynnön valmisteluun.",
+            "Pyydä asiantuntijalta tarjous, jos tarvitset arvonmäärityksen tiettyä käyttötarkoitusta varten, haluat varmentaa lähtötiedot tai haluat neuvoa kaupan ehtoihin. [Yrityskertoimien opas](/kertoimet) selittää kertoimien tulkintaa, ja [yrityskaupan opas](/yrityskauppa) kokoaa ostajan ja myyjän valmistelukysymyksiä."
           ]
         },
         {

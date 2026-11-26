@@ -3,15 +3,15 @@ import Link from 'next/link'
 import { Reveal } from '@/components/Reveal'
 import { ValuationCalculator } from '@/components/ValuationCalculator'
 
+const description = 'Arvioi yrityksen arvo ilmaisella laskurilla. Syötä liikevaihto, käyttökateprosentti ja nettovelka. Saat suuntaa-antavan arvion osakekannan arvosta.'
+
 export const metadata: Metadata = {
   title: 'Yrityksen arvonmäärityslaskuri – ilmainen suuntaa-antava arvio',
-  description:
-    'Laske karkea yritysarvohaarukka liikevaihdon, EBITDA-marginaalin ja nettovelan perusteella. Laskuri käyttää kiinteitä EV/EBITDA-oletuksia, ei ajantasaisia markkinakertoimia.',
+  description,
   alternates: { canonical: '/laskuri' },
   openGraph: {
     title: 'Yrityksen arvonmäärityslaskuri – ilmainen suuntaa-antava arvio',
-    description:
-      'Karkea yritysarvohaarukka liikevaihdon, EBITDA-marginaalin ja nettovelan avulla. Työkalu käyttää kiinteitä suuntaa-antavia toimialaoletuksia.',
+    description,
     type: 'website',
   },
 }
@@ -46,10 +46,9 @@ export default function LaskuriPage() {
               Yrityksen arvonmäärityslaskuri
             </h1>
             <p className="mt-5 max-w-2xl text-pretty text-[17px] font-light leading-relaxed text-white/75">
-              Valitse toimiala ja syötä liikevaihto, käyttökate-% sekä nettovelka. Laskuri näyttää
-              näillä tiedoilla karkean arvion yrityksen arvosta kiinteillä oletuskertoimilla.
-              Tulos auttaa hahmottamaan kokoluokkaa, mutta ei ole markkinahinta eikä korvaa
-              yrityskohtaista analyysia.
+              Arvioi yrityksen arvo ilmaisella laskurilla. Valitse toimiala ja syötä liikevaihto,
+              käyttökateprosentti ja nettovelka. Tulos antaa karkean haarukan osakekannan arvosta
+              kiinteillä toimialakertoimilla. Käytä sitä arvon kokoluokan hahmottamiseen.
             </p>
           </Reveal>
         </div>

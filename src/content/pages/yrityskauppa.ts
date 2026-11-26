@@ -2,10 +2,10 @@ import type { ContentPageData } from '@/components/ContentPage'
 
 export const yrityskauppaPage: ContentPageData = {
   "slug": "yrityskauppa",
-  "seoTitle": "Yrityksen arvonmääritys yrityskaupassa – ostajan opas | Valuatum",
-  "metaDescription": "Oletko ostamassa yritystä? Arvioi yritysarvo, nettovelka, tulos ja kaupan ehdot ennen tarjousta. Katso esimerkkiraportti ja 79 € raportin rajaus.",
+  "seoTitle": "Yrityskaupan hinta ja yrityksen arvonmääritys | Valuatum",
+  "metaDescription": "Miten yrityskaupan hinta muodostuu? Katso, miten yritysarvo, nettovelka ja maksuehdot vaikuttavat kauppahintaan. Opas ostajalle ja myyjälle.",
   "h1": "Yrityksen arvonmääritys yrityskaupassa: ostajan ja myyjän opas",
-  "leadParagraph": "Yrityksen arvonmääritys yrityskaupassa auttaa ostajaa ja myyjää testaamaan, mitä hintapyyntö tai tarjous edellyttää. Se tuottaa perustellun arvion lähtötietojen ja oletusten perusteella, ei valmista kauppahintaa tai due diligence -tarkastusta.",
+  "leadParagraph": "Yrityskaupan hintaan vaikuttavat liiketoiminnan kannattavuus, velat ja kassa, kaupan kohde ja maksuehdot. Arvonmääritys auttaa perustelemaan hintapyynnön ja arvioimaan, millaisia oletuksia ostotarjous edellyttää.",
   "sections": [
     {
       "heading": "Miksi arvonmääritys kannattaa tehdä ennen hintaneuvotteluja?",

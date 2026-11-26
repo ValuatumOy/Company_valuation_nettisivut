@@ -3,15 +3,16 @@ import Link from 'next/link'
 import { Reveal } from '@/components/Reveal'
 import { SECTOR_RANGES } from '@/lib/marketMultiples'
 
+const title = 'EV/EBITDA-kertoimen tulkinta ja toimialakertoimet'
+const description = 'Miten EV/EBITDA-kerrointa tulkitaan? Katso kaava, euromääräinen esimerkki ja laskurin toimialaoletukset. Lue, miten nettovelka vaikuttaa osakekannan arvoon.'
+
 export const metadata: Metadata = {
-  title: 'Arvostuskertoimet toimialoittain: EV/EBITDA ja laskukaava',
-  description:
-    'EV/EBITDA-kaava, kuvitteellinen laskuesimerkki ja Valuatumin laskurin toimialaoletukset. Lue, mitä kerroin kertoo ja miten nettovelka vaikuttaa.',
+  title,
+  description,
   alternates: { canonical: '/kertoimet' },
   openGraph: {
-    title: 'Arvostuskertoimet toimialoittain: EV/EBITDA ja laskukaava',
-    description:
-      'EV/EBITDA-kaava ja Valuatumin laskurin kiinteät toimialaoletukset. Lue esimerkki ja kertoimen rajat.',
+    title,
+    description,
     type: 'article',
   },
 }
@@ -100,7 +101,7 @@ export default function KertoimetPage() {
               Usein kysyttyä
             </p>
             <h2 className="mt-3 text-balance text-3xl font-light tracking-[-0.02em] text-charcoal lg:text-4xl">
-              Miten yrityksen arvostuskerrointa kannattaa tulkita?
+              Miten EV/EBITDA-kerrointa tulkitaan?
             </h2>
           </Reveal>
 

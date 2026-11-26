@@ -174,15 +174,15 @@ const sampleDocument = {
   dispatch(type, event) { for (const listener of sampleListeners.get(type) || []) listener({ type, ...event }) },
 }
 class SampleLinkTarget {
-  constructor(href, profileOrder) {
+  constructor(href, marker) {
     this.href = href
-    this.profileOrder = profileOrder
+    this.marker = marker
   }
   closest(selector) {
     assert.equal(selector, 'a[href]')
     return this.href == null ? null : {
       getAttribute: () => this.href,
-      hasAttribute: name => name === 'data-profile-order' && this.profileOrder,
+      hasAttribute: name => name === this.marker,
     }
   }
 }
@@ -199,8 +199,8 @@ sampleEffects[1]()() // React StrictMode setup and cleanup
 const stopSampleTracking = sampleEffects[1]()
 const sampleEvents = () => (sampleWindow.dataLayer || []).map(entry => Array.from(entry)).filter(entry => entry[0] === 'event' && entry[1] === 'sample_report_click')
 let navigationPrevented = false
-const activate = (type, href, button = 0, profileOrder = false) => sampleDocument.dispatch(type, {
-  button, target: new SampleLinkTarget(href, profileOrder), preventDefault() { navigationPrevented = true },
+const activate = (type, href, button = 0, marker) => sampleDocument.dispatch(type, {
+  button, target: new SampleLinkTarget(href, marker), preventDefault() { navigationPrevented = true },
 })
 activate('click', '/samples/harvia-oyj.pdf?token=DESTSECRET')
 activate('auxclick', 'https://www.arvonmaaritys.fi/samples/gofore-oyj.pdf#SECRET', 1)
@@ -220,14 +220,15 @@ for (const entry of sampleEvents()) {
 assert.ok(!/private-company|1234567-8|buyer@example|DESTSECRET|SECRET|\?/.test(JSON.stringify(sampleWindow.dataLayer)), 'sample events cannot contain URLs, identifiers or query values')
 
 const profileOrderHref = '/yritys/private-company?fid=1234567-8'
+const profileOrderMarker = 'data-profile-order'
 const profileOrderEvents = () => sampleWindow.dataLayer.map(entry => Array.from(entry)).filter(entry => entry[1] === 'profile_order_click')
-activate('click', profileOrderHref, 0, true)
+activate('click', profileOrderHref, 0, profileOrderMarker)
 assert.equal(profileOrderEvents().length, 0, 'the marked link only counts on a public profile')
 sampleWindow.location = new URL('https://www.arvonmaaritys.fi/yritykset/private-profile?q=buyer@example.com')
 activate('click', profileOrderHref)
-activate('auxclick', profileOrderHref, 2, true)
-activate('click', profileOrderHref, 0, true)
-activate('auxclick', profileOrderHref, 1, true)
+activate('auxclick', profileOrderHref, 2, profileOrderMarker)
+activate('click', profileOrderHref, 0, profileOrderMarker)
+activate('auxclick', profileOrderHref, 1, profileOrderMarker)
 assert.equal(profileOrderEvents().length, 2, 'only marked links count, including middle clicks')
 for (const entry of profileOrderEvents()) {
   assert.equal(entry[2].page_location, 'https://www.arvonmaaritys.fi/yritykset/profile')
@@ -237,6 +238,24 @@ for (const entry of profileOrderEvents()) {
 assert.ok(!/private-profile|private-company|1234567-8|buyer@example|SECRET|\?/.test(JSON.stringify(profileOrderEvents())))
 assert.equal(navigationPrevented, false, 'measurement preserves order link navigation')
 
+const buyerGuideOrderMarker = 'data-buyer-guide-order'
+const buyerGuideOrderEvents = () => sampleWindow.dataLayer.map(entry => Array.from(entry)).filter(entry => entry[0] === 'event' && entry[1].endsWith('_guide_order_click'))
+activate('click', '/yritys', 0, buyerGuideOrderMarker)
+sampleWindow.location = new URL('https://www.arvonmaaritys.fi/blogi/yrityksen-arvonmaarityksen-hinta?tracking=SECRET')
+activate('click', '/yritys')
+activate('click', '/yritys?name=DESTSECRET', 0, buyerGuideOrderMarker)
+sampleWindow.location = new URL('https://www.arvonmaaritys.fi/blogi/sain-ostotarjouksen-yrityksesta')
+activate('auxclick', '/yritys', 1, buyerGuideOrderMarker)
+sampleWindow.location.search = '?email=PRIVATE'
+activate('click', '/yritys', 0, buyerGuideOrderMarker)
+assert.deepEqual(Array.from(buyerGuideOrderEvents(), entry => entry[1]), ['price_guide_order_click', 'offer_guide_order_click'])
+for (const entry of buyerGuideOrderEvents()) {
+  assert.equal(entry[2].page_location, 'https://www.arvonmaaritys.fi/blogi/article')
+  assert.deepEqual(Object.keys(entry[2]).sort(), ['page_location', 'page_referrer', 'page_title', 'send_to'])
+}
+assert.ok(!/SECRET|PRIVATE|\?/.test(JSON.stringify(buyerGuideOrderEvents())))
+assert.equal(navigationPrevented, false, 'measurement preserves buyer guide navigation')
+
 sampleWindow.location = new URL('https://www.arvonmaaritys.fi/raportti?key=SECRET')
 activate('click', '/samples/harvia-oyj.pdf')
 assert.equal(sampleEvents().length, 4, 'private report pages emit no sample events')
@@ -245,7 +264,7 @@ stopSampleTracking()
 activate('click', '/samples/harvia-oyj.pdf')
 assert.equal(sampleEvents().length, 4, 'listeners are removed on cleanup')
 sampleWindow.location = new URL('https://www.arvonmaaritys.fi/yritykset/private-profile')
-activate('click', profileOrderHref, 0, true)
+activate('click', profileOrderHref, 0, profileOrderMarker)
 assert.equal(profileOrderEvents().length, 2, 'the profile listener is also removed')
 
 browser.location = new URL('https://www.arvonmaaritys.fi/yritys/private-company?fid=1234567-8')
