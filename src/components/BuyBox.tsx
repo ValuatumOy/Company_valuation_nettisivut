@@ -123,7 +123,12 @@ export function BuyBox({
   }
 
   return (
-    <aside ref={cardRef} className="overflow-hidden rounded-3xl border border-mist bg-white shadow-[0_20px_60px_rgba(26,36,32,0.1)]">
+    <aside
+      ref={cardRef}
+      aria-label="Raportin tilaus"
+      tabIndex={0}
+      className="overflow-hidden rounded-3xl border border-mist bg-white shadow-[0_20px_60px_rgba(26,36,32,0.1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto"
+    >
       <div className="bg-forest px-6 py-4 text-white lg:p-6">
         <p className="hidden text-[12.5px] font-medium text-green-light lg:block">AI-arvonmääritysraportti</p>
         <h2 className="text-lg font-light tracking-tight [overflow-wrap:anywhere] lg:mt-1 lg:text-2xl">
